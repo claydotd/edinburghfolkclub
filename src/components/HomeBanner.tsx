@@ -16,9 +16,11 @@ function isExternalHref(href: string) {
 }
 
 function isActiveBanner(banner: HomeBannerData) {
-  return Boolean(
-    banner.enabled && banner.text && banner.ctaLabel && banner.ctaHref,
-  )
+  return Boolean(banner.enabled && banner.text)
+}
+
+function hasBannerCta(banner: HomeBannerData) {
+  return Boolean(banner.ctaLabel.trim() && banner.ctaHref.trim())
 }
 
 function BannerCta({
@@ -227,7 +229,9 @@ export default function HomeBanner() {
           {banners.map((item, itemIndex) => (
             <div className="home-banner-inner" key={item.id}>
               <p className="home-banner-text">{item.text}</p>
-              <span className="home-banner-cta">{item.ctaLabel}</span>
+              {hasBannerCta(item) ? (
+                <span className="home-banner-cta">{item.ctaLabel}</span>
+              ) : null}
               {showControls ? (
                 <BannerControls index={itemIndex} total={banners.length} />
               ) : null}
@@ -240,7 +244,9 @@ export default function HomeBanner() {
             <p className="home-banner-text" aria-live="polite">
               {banner.text}
             </p>
-            <BannerCta label={banner.ctaLabel} href={banner.ctaHref} />
+            {hasBannerCta(banner) ? (
+              <BannerCta label={banner.ctaLabel} href={banner.ctaHref} />
+            ) : null}
             {showControls ? (
               <BannerControls
                 index={index}

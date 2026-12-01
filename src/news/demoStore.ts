@@ -166,10 +166,15 @@ function validateBannerItem(input: HomeBannerInput, index: number): void {
   const ctaLabel = (input.ctaLabel ?? '').trim()
   const ctaHref = (input.ctaHref ?? '').trim()
 
-  if (enabled) {
-    if (!text) throw new Error(`${label}: text is required when enabled`)
-    if (!ctaLabel) throw new Error(`${label}: CTA label is required when enabled`)
-    if (!ctaHref) throw new Error(`${label}: CTA link is required when enabled`)
+  if (enabled && !text) {
+    throw new Error(`${label}: text is required when enabled`)
+  }
+
+  if (ctaLabel && !ctaHref) {
+    throw new Error(`${label}: CTA link is required when a CTA label is set`)
+  }
+  if (ctaHref && !ctaLabel) {
+    throw new Error(`${label}: CTA label is required when a CTA link is set`)
   }
 
   if (input.color != null && !isBannerColor(input.color)) {

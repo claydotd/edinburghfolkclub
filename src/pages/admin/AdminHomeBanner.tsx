@@ -229,7 +229,7 @@ export default function AdminHomeBanner() {
 
               <div className="admin-edit-grid">
                 <label className="form-field">
-                  <span>CTA button label</span>
+                  <span>CTA button label (optional)</span>
                   <input
                     type="text"
                     value={item.ctaLabel}
@@ -237,12 +237,11 @@ export default function AdminHomeBanner() {
                       updateItem(item.key, { ctaLabel: e.target.value })
                     }
                     placeholder="e.g. Read more"
-                    required={item.enabled}
                   />
                 </label>
 
                 <label className="form-field">
-                  <span>CTA link</span>
+                  <span>CTA link (optional)</span>
                   <input
                     type="text"
                     value={item.ctaHref}
@@ -250,7 +249,6 @@ export default function AdminHomeBanner() {
                       updateItem(item.key, { ctaHref: e.target.value })
                     }
                     placeholder="/news or https://…"
-                    required={item.enabled}
                   />
                 </label>
               </div>

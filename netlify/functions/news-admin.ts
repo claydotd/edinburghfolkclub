@@ -55,10 +55,15 @@ function validateBannerItem(
   const ctaLabel = (body.ctaLabel ?? '').trim()
   const ctaHref = (body.ctaHref ?? '').trim()
 
-  if (enabled) {
-    if (!text) return `${label}: text is required when enabled`
-    if (!ctaLabel) return `${label}: CTA label is required when enabled`
-    if (!ctaHref) return `${label}: CTA link is required when enabled`
+  if (enabled && !text) {
+    return `${label}: text is required when enabled`
+  }
+
+  if (ctaLabel && !ctaHref) {
+    return `${label}: CTA link is required when a CTA label is set`
+  }
+  if (ctaHref && !ctaLabel) {
+    return `${label}: CTA label is required when a CTA link is set`
   }
 
   if (body.color != null && !isBannerColor(body.color)) {
