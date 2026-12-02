@@ -47,9 +47,15 @@ export default function MembersGate() {
     <main className="page members-gate">
       <header className="page-masthead">
         <h1 className="page-title">Members</h1>
+        <p >
+          <em>Not a member yet?</em> You can sign up and pay in person at any of our gigs.
+        </p>
+        <p>
+        Membership costs £25 and gives you access to £10 tickets and the ability to reserve tickets for upcoming shows.
+        </p>
+        <br />
         <p className="page-lede">
-          Enter the email you use for club membership to open the members’
-          area.
+          Enter the email you use for club membership to open the members’ area.
         </p>
       </header>
       <form className="site-form site-form--compact" onSubmit={handleSubmit}>

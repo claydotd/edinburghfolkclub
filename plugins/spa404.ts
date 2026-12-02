@@ -30,6 +30,7 @@ export const spaPaths = [
   '/admin/gigs/archive',
   '/admin/gigs/new',
   '/admin/gigs/:id',
+  '/admin/gallery',
   '/admin/members',
   '/admin/newsletter',
   '/admin/newsletter/subscribers',

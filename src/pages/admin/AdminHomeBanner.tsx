@@ -155,8 +155,7 @@ export default function AdminHomeBanner() {
         <div>
           <h1 className="page-title">Homepage banners</h1>
           <p className="page-lede">
-            Enabled banners rotate below the navigation on the homepage. Each
-            can use a different colour.{' '}
+            Enabled banners rotate below the navigation on the homepage. Each can use a different colour.{' '}
             <Link to="/" target="_blank" rel="noreferrer" className="admin-inline-link">
               Preview homepage
             </Link>

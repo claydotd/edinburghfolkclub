@@ -1,6 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { Outlet, Route, Routes } from 'react-router-dom'
-import './App.css'
 import Header from './components/Header.tsx'
 import Footer from './components/Footer.tsx'
 import ScrollToTop from './components/ScrollToTop.tsx'

@@ -121,23 +121,6 @@ a {
   }
 }
 
-.what3words-link {
-  display: inline-block;
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid transparent;
-  transition:
-    border-color var(--transition-time) ease,
-    color var(--transition-time) ease;
-}
-
-.what3words-link:hover {
-  border-bottom-color: var(--accent);
-  color: var(--accent);
-}
 /* ==========================================================================
    3. Utilities
    ========================================================================== */
@@ -1755,8 +1738,7 @@ a {
 
 /* --- Submit / action buttons --- */
 .form-submit,
-.members-sign-out,
-.paypal-stub-button {
+.members-sign-out {
   font-family: var(--sans);
   font-size: 1rem;
   padding: 0.55rem 1.1rem;
@@ -1769,8 +1751,7 @@ a {
 }
 
 .form-submit:hover,
-.members-sign-out:hover,
-.paypal-stub-button:hover {
+.members-sign-out:hover {
   background: color-mix(in srgb, var(--thistle) 80%, var(--ink));
 }
 
@@ -2459,113 +2440,7 @@ a {
 }
 
 /* ==========================================================================
-   12. Other Folk
-   ========================================================================== */
-
-.page.other-folk-page {
-  width: min(100%, 1126px);
-}
-
-.other-folk-page .page-masthead {
-  width: min(100%, 40rem);
-  margin-inline: auto;
-}
-
-.other-folk-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0 0 2rem;
-}
-
-.other-folk-filter {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  color: var(--text-h);
-  background: color-mix(in srgb, var(--white) 70%, transparent);
-  border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
-  padding: 0.4rem 0.85rem;
-  cursor: pointer;
-  transition:
-    color var(--transition-time) ease,
-    border-color var(--transition-time) ease,
-    background var(--transition-time) ease;
-}
-
-.other-folk-filter:hover,
-.other-folk-filter.is-active {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-bg);
-}
-
-.other-folk-filter:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.other-folk-sections {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem 1.5rem;
-  text-align: left;
-  align-items: start;
-}
-
-@media (min-width: 640px) {
-  .other-folk-sections {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 900px) {
-  .other-folk-sections {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.other-folk-sections--filtered {
-  grid-template-columns: 1fr;
-  max-width: 28rem;
-  margin-inline: auto;
-}
-
-.other-folk-section-title {
-  margin: 0 0 1rem;
-  font-family: var(--heading);
-  font-weight: var(--weight-bold);
-  font-size: 1.25rem;
-  color: var(--text-h);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-  padding-bottom: 0.4rem;
-}
-
-.other-folk-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.other-folk-name {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.other-folk-name a {
-  color: var(--text-h);
-  text-decoration: none;
-}
-
-.other-folk-name a:hover {
-  color: var(--accent);
-}
-
-/* ==========================================================================
-   13. Members
+   12. Members
    ========================================================================== */
 
 /* --- Members shell / nav --- */
@@ -2761,20 +2636,6 @@ a {
 .members-ticket-cancel a:hover,
 .members-ticket-blocked a:hover {
   color: var(--berry);
-}
-
-/* --- PayPal stub --- */
-.paypal-stub {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.paypal-stub-note {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  color: color-mix(in srgb, var(--text) 75%, transparent);
 }
 
 /* --- Documents list --- */
@@ -3076,7 +2937,7 @@ a.location-link:hover,
 /* --- Story shell --- */
 .about-story {
   width: min(100%, 800px);
-  overflow-x: clip;
+  overflow-x: visible;
 }
 
 /* --- Hero --- */
@@ -3161,10 +3022,6 @@ a.location-link:hover,
   margin-bottom: 2.25rem;
 }
 
-.about-scene-quote-slot .about-reveal {
-  margin-bottom: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .about-reveal {
     opacity: 1;
@@ -3241,18 +3098,7 @@ a.location-link:hover,
   margin-top: 1rem;
 }
 
-.about-quote--overlay {
-  background: color-mix(in srgb, var(--ink) 72%, transparent);
-  color: var(--cream);
-  border-left-color: var(--gold);
-  backdrop-filter: blur(6px);
-  box-shadow:
-    color-mix(in srgb, var(--ink) 35%, transparent) 0 12px 28px -8px;
-  max-width: min(100%, 22rem);
-  font-size: clamp(1rem, 2.2vw, 1.2rem);
-}
-
-/* --- Figures --- */
+/* --- Figures (always show full image, never crop) --- */
 .about-figure {
   margin: 0;
   text-align: center;
@@ -3261,165 +3107,79 @@ a.location-link:hover,
 .about-figure img {
   display: block;
   width: 100%;
-  max-height: 28rem;
-  object-fit: cover;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
   border-radius: 4px;
   box-shadow: var(--shadow);
   border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  background: color-mix(in srgb, var(--ink) 3%, var(--cream));
+}
+
+.about-figure--wide img {
+  width: min(100%, 36rem);
+  margin-inline: auto;
 }
 
 .about-figure figcaption,
-.about-scene figcaption {
+.about-portrait figcaption {
   margin-top: 0.65rem;
   font-family: var(--sans);
   font-size: 0.88rem;
   color: color-mix(in srgb, var(--text) 80%, var(--ink));
   text-align: center;
+  line-height: 1.4;
 }
 
-/* --- Photo scenes --- */
-.about-scene {
-  position: relative;
+/* --- Text wrap around floated images --- */
+.about-flow {
+  margin-bottom: 2.25rem;
+}
+
+.about-flow::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.about-flow > .about-para {
+  margin-bottom: 1.15rem;
+}
+
+.about-flow > .about-para:last-child {
+  margin-bottom: 0;
+}
+
+.about-float {
+  margin-bottom: 0.85rem;
+  max-width: min(46%, 15.5rem);
+}
+
+.about-float--left {
+  float: left;
+  margin-right: 1.35rem;
+}
+
+.about-float--right {
+  float: right;
+  margin-left: 1.35rem;
+}
+
+.about-float .about-figure {
   margin: 0;
 }
 
-.about-scene-media {
-  position: relative;
-  overflow: hidden;
-  border-radius: 4px;
-  box-shadow: var(--shadow);
-  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-}
-
-.about-scene-media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 35%,
-    color-mix(in srgb, var(--ink) 45%, transparent) 100%
-  );
-  pointer-events: none;
-}
-
-.about-scene--quote-top .about-scene-media::after,
-.about-scene--quote-center .about-scene-media::after {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ink) 35%, transparent) 0%,
-    color-mix(in srgb, var(--ink) 18%, transparent) 45%,
-    color-mix(in srgb, var(--ink) 40%, transparent) 100%
-  );
-}
-
-.about-scene--quote-left .about-scene-media::after,
-.about-scene--quote-right .about-scene-media::after {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--ink) 50%, transparent) 0%,
-    color-mix(in srgb, var(--ink) 10%, transparent) 55%,
-    transparent 100%
-  );
-}
-
-.about-scene--quote-right .about-scene-media::after {
-  background: linear-gradient(
-    270deg,
-    color-mix(in srgb, var(--ink) 50%, transparent) 0%,
-    color-mix(in srgb, var(--ink) 10%, transparent) 55%,
-    transparent 100%
-  );
-}
-
-.about-scene-media img {
-  display: block;
+.about-float .about-figure img {
   width: 100%;
-  min-height: 18rem;
-  max-height: min(70vh, 32rem);
-  object-fit: cover;
 }
 
-.about-scene-quote-slot {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.about-scene-quote-slot .about-quote {
-  pointer-events: auto;
-}
-
-.about-scene--quote-bottom .about-scene-quote-slot {
-  left: 1rem;
-  right: 1rem;
-  bottom: 1.25rem;
-}
-
-.about-scene--quote-bottom .about-quote--overlay {
-  max-width: min(100%, 28rem);
-}
-
-.about-scene--quote-top .about-scene-quote-slot {
-  left: 1rem;
-  right: 1rem;
-  top: 1.25rem;
-}
-
-.about-scene--quote-left .about-scene-quote-slot {
-  left: 1rem;
-  top: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  max-width: min(100% - 2rem, 22rem);
-}
-
-.about-scene--quote-right .about-scene-quote-slot {
-  right: 1rem;
-  left: auto;
-  top: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  max-width: min(100% - 2rem, 22rem);
-}
-
-.about-scene--quote-center .about-scene-quote-slot {
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-}
-
-.about-scene--quote-center .about-quote--overlay {
-  max-width: min(100%, 26rem);
-  text-align: center;
-  border-left: none;
-  border-top: 3px solid var(--gold);
-  border-radius: 4px;
-}
-
-/* --- About — mobile scenes --- */
 @media (max-width: 640px) {
-  .about-scene--quote-left .about-scene-quote-slot,
-  .about-scene--quote-right .about-scene-quote-slot {
-    left: 1rem;
-    right: 1rem;
-    top: auto;
-    bottom: 1.25rem;
-    display: block;
-    max-width: none;
-  }
-
-  .about-scene--quote-left .about-scene-media::after,
-  .about-scene--quote-right .about-scene-media::after {
-    background: linear-gradient(
-      180deg,
-      transparent 35%,
-      color-mix(in srgb, var(--ink) 45%, transparent) 100%
-    );
+  .about-float,
+  .about-float--left,
+  .about-float--right {
+    float: none;
+    max-width: min(100%, 18rem);
+    margin: 0 auto 1.25rem;
   }
 
   .about-reveal--left:not(.about-reveal--visible),

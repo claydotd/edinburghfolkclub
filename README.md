@@ -152,8 +152,7 @@ Local Vite defaults (dev only): password `local-dev-password`, secret `local-dev
 | Path | Purpose |
 |------|---------|
 | `gigs/` | Season JSON + per-gig markdown |
-| `content/about.md` | About page |
+| `src/pages/About.tsx` | About page |
 | `content/terms.md` | Terms & Conditions |
-| Gallery photos | Managed in `/admin/gallery` (Netlify Blobs). Migrate old `public/gallery` folders with `npm run migrate:gallery` |
-| `content/other-folk.json` | Other Folk links |
+| Gallery photos | Managed in `/admin/gallery` (Netlify Blobs) |
 | `content/members/` | Member documents (markdown). The people on the list live in the database, not in this folder |
